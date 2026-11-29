@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class PasswordChecker {
 
-    public static void checkPassword(String password, HashSet<String> commonPasswords) {
+        public static void checkPassword(String password, HashSet<String> commonPasswords) {
         int score = 0;
         ArrayList<String> tips = new ArrayList<>();
 
@@ -18,11 +18,51 @@ public class PasswordChecker {
             tips.add("Make it at least 8 characters long (yours is " + password.length() + ").");
         }
 
+        // Checks 2-4: character variety
+        boolean hasUpper = false;
+        boolean hasLower = false;
+        boolean hasDigit = false;
+        boolean hasSymbol = false;
+
+        for (int i = 0; i < password.length(); i++) {
+            char c = password.charAt(i);
+
+            if (Character.isUpperCase(c)) {
+                hasUpper = true;
+            } else if (Character.isLowerCase(c)) {
+                hasLower = true;
+            } else if (Character.isDigit(c)) {
+                hasDigit = true;
+            } else {
+                hasSymbol = true;
+            }
+        }
+
+        if (hasUpper && hasLower) {
+            score++;
+        } else {
+            tips.add("Use both uppercase and lowercase letters.");
+        }
+
+        if (hasDigit) {
+            score++;
+        } else {
+            tips.add("Add at least one number.");
+        }
+
+        if (hasSymbol) {
+            score++;
+        } else {
+            tips.add("Add a symbol like ! or #.");
+        }
+
+        // Print results (always last)
         System.out.println("Score so far: " + score);
         for (String tip : tips) {
             System.out.println("- " + tip);
         }
     }
+
     public static HashSet<String> loadCommonPasswords(String fileName) {
         HashSet<String> commonPasswords = new HashSet<>();
 
