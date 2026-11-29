@@ -3,9 +3,26 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class PasswordChecker {
 
+    public static void checkPassword(String password, HashSet<String> commonPasswords) {
+        int score = 0;
+        ArrayList<String> tips = new ArrayList<>();
+
+        // Check 1: length
+        if (password.length() >= 8) {
+            score++;
+        } else {
+            tips.add("Make it at least 8 characters long (yours is " + password.length() + ").");
+        }
+
+        System.out.println("Score so far: " + score);
+        for (String tip : tips) {
+            System.out.println("- " + tip);
+        }
+    }
     public static HashSet<String> loadCommonPasswords(String fileName) {
         HashSet<String> commonPasswords = new HashSet<>();
 
@@ -37,7 +54,7 @@ public class PasswordChecker {
                 break;
             }
 
-            System.out.println("You entered " + password.length() + " characters.");
+            checkPassword(password, commonPasswords);
         }
 
         scanner.close();
