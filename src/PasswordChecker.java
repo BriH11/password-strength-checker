@@ -55,6 +55,13 @@ public class PasswordChecker {
         } else {
             tips.add("Add a symbol like ! or #.");
         }
+        // Check 5: common password
+        boolean isCommon = commonPasswords.contains(password.toLowerCase());
+        if (isCommon) {
+            tips.add("This is one of the most common passwords. Hackers try these first, so pick something unique.");
+        } else {
+            score++;
+        }
 
         // Print results (always last)
         System.out.println("Score so far: " + score);
