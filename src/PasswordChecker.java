@@ -1,7 +1,30 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.HashSet;
 import java.util.Scanner;
 
 public class PasswordChecker {
+
+    public static HashSet<String> loadCommonPasswords(String fileName) {
+        HashSet<String> commonPasswords = new HashSet<>();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                commonPasswords.add(line.trim().toLowerCase());
+            }
+        } catch (IOException e) {
+            System.out.println("Could not load common passwords file: " + e.getMessage());
+        }
+
+        return commonPasswords;
+    }
+
     public static void main(String[] args) {
+        HashSet<String> commonPasswords = loadCommonPasswords("data/common-passwords.txt");
+        System.out.println("Loaded " + commonPasswords.size() + " common passwords.");
+
         Scanner scanner = new Scanner(System.in);
         System.out.println("Password Strength Checker");
 
