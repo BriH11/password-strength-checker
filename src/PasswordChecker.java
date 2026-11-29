@@ -1,13 +1,13 @@
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Scanner;
-import java.util.ArrayList;
 
 public class PasswordChecker {
 
-        public static void checkPassword(String password, HashSet<String> commonPasswords) {
+    public static void checkPassword(String password, HashSet<String> commonPasswords) {
         int score = 0;
         ArrayList<String> tips = new ArrayList<>();
 
@@ -55,6 +55,7 @@ public class PasswordChecker {
         } else {
             tips.add("Add a symbol like ! or #.");
         }
+
         // Check 5: common password
         boolean isCommon = commonPasswords.contains(password.toLowerCase());
         if (isCommon) {
@@ -63,11 +64,22 @@ public class PasswordChecker {
             score++;
         }
 
-               // Rating
+        // Check 6 (V2): patterns
+        boolean hasPattern = false;
+        if (hasRepeatedChars(password)) {
+            hasPattern = true;
+            tips.add("Avoid repeating the same character 3+ times in a row (like \"aaa\").");
+        }
+        if (hasSequence(password)) {
+            hasPattern = true;
+            tips.add("Avoid sequences like \"123\" or \"abc\".");
+        }
+
+        // Rating
         String rating;
         if (isCommon || score <= 2) {
             rating = "Weak";
-        } else if (score <= 4) {
+        } else if (score <= 4 || hasPattern) {
             rating = "Medium";
         } else {
             rating = "Strong";
@@ -83,7 +95,29 @@ public class PasswordChecker {
                 System.out.println("- " + tip);
             }
         }
-    
+    }
+
+    public static boolean hasRepeatedChars(String password) {
+        for (int i = 0; i < password.length() - 2; i++) {
+            char c = password.charAt(i);
+            if (c == password.charAt(i + 1) && c == password.charAt(i + 2)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean hasSequence(String password) {
+        String lower = password.toLowerCase();
+        for (int i = 0; i < lower.length() - 2; i++) {
+            char a = lower.charAt(i);
+            char b = lower.charAt(i + 1);
+            char c = lower.charAt(i + 2);
+            if (b == a + 1 && c == b + 1) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static HashSet<String> loadCommonPasswords(String fileName) {
