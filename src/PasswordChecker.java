@@ -63,11 +63,27 @@ public class PasswordChecker {
             score++;
         }
 
-        // Print results (always last)
-        System.out.println("Score so far: " + score);
-        for (String tip : tips) {
-            System.out.println("- " + tip);
+               // Rating
+        String rating;
+        if (isCommon || score <= 2) {
+            rating = "Weak";
+        } else if (score <= 4) {
+            rating = "Medium";
+        } else {
+            rating = "Strong";
         }
+
+        // Print results (always last)
+        System.out.println("Strength: " + rating + " (" + score + "/5)");
+        if (tips.isEmpty()) {
+            System.out.println("Nice! No problems found.");
+        } else {
+            System.out.println("Tips to make it stronger:");
+            for (String tip : tips) {
+                System.out.println("- " + tip);
+            }
+        }
+    
     }
 
     public static HashSet<String> loadCommonPasswords(String fileName) {
